@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Calculadora AUDIT</title>
+  <style>
+    body{font-family:system-ui,Segoe UI,Roboto,Arial;margin:18px;background:#f7fafc;color:#0f172a}
+    .card{background:white;border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(15,23,42,0.06);max-width:900px;margin:12px auto}
+    h1{font-size:20px;margin:0 0 10px}
+    p.small{color:#475569;margin:6px 0 16px}
+    .q{margin:12px 0;padding:12px;border-radius:8px;background:#f8fafc}
+    .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    label{font-size:14px}
+    .score{font-weight:700;margin-left:auto}
+    button{padding:10px 14px;border-radius:10px;border:0;background:#0ea5a9;color:white;font-weight:600;cursor:pointer}
+    .result{margin-top:14px;padding:12px;border-radius:8px;background:#eef2ff}
+    footer{font-size:13px;color:#475569;margin-top:12px}
+    .download{background:#2563eb}
+    .controls{display:flex;gap:8px;margin-top:10px}
+    @media (max-width:640px){.row{flex-direction:column;align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Calculadora AUDIT — Alcohol Use Disorders Identification Test</h1>
+    <p class="small">Responda as 10 perguntas escolhendo a pontuação correspondente (0–4). Clique em "Calcular" para ver a pontuação total e a interpretação.</p>
+
+    <form id="auditForm">
+      <!-- Each question numbered; you can replace the text with a localized version if preferir -->
+
+      <div class="q">
+        <label><strong>Pergunta 1.</strong> Com que frequência costuma beber bebidas alcoólicas?</label>
+        <div class="row" data-q="1">
+          <label><input type="radio" name="q1" value="0" checked> Nunca (0)</label>
+          <label><input type="radio" name="q1" value="1"> Menos de uma vez por mês (1)</label>
+          <label><input type="radio" name="q1" value="2"> Uma vez por mês (2)</label>
+          <label><input type="radio" name="q1" value="3"> Uma vez por semana (3)</label>
+          <label><input type="radio" name="q1" value="4"> Diariamente ou quase (4)</label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label><strong>Pergunta 2.</strong> Quantas doses costuma beber num dia típico em que bebe?</label>
+        <div class="row" data-q="2">
+          <label><input type="radio" name="q2" value="0" checked> 1-2 (0)</label>
+          <label><input type="radio" name="q2" value="1"> 3-4 (1)</label>
+          <label><input type="radio" name="q2" value="2"> 5-6 (2)</label>
+          <label><input type="radio" name="q2" value="3"> 7-9 (3)</label>
+          <label><input type="radio" name="q2" value="4"> 10 ou mais (4)</label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label><strong>Pergunta 3.</strong> Com que frequência costuma beber 6 ou mais doses numa única ocasião?</label>
+        <div class="row" data-q="3">
+          <label><input type="radio" name="q3" value="0" checked> Nunca (0)</label>
+          <label><input type="radio" name="q3" value="1"> Menos de uma vez por mês (1)</label>
+          <label><input type="radio" name="q3" value="2"> Mensalmente (2)</label>
+          <label><input type="radio" name="q3" value="3"> Semanalmente (3)</label>
+          <label><input type="radio" name="q3" value="4"> Diariamente ou quase (4)</label>
+        </div>
+      </div>
+
+      <!-- Perguntas 4 a 10: comportamento e consequências -->
+
+      <div class="q">
+        <label><strong>Pergunta 4.</strong> Com que frequência nos últimos 12 meses sentiu-se incapaz de parar de beber uma vez que começou?</label>
+        <div class="row" data-q="4">
+          <label><input type="radio" name="q4" value="0" checked> Nunca (0)</label>
+          <label><input type="radio" name="q4" value="1"> Menos de uma vez por mês (1)</label>
+          <label><input type="radio" name="q4" value="2"> Mensalmente (2)</label>
+          <label><input type="radio" name="q4" value="3"> Semanalmente (3)</label>
+          <label><input type="radio" name="q4" value="4"> Diariamente ou quase (4)</label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label><strong>Pergunta 5.</strong> Com que frequência nos últimos 12 meses faltou às suas responsabilidades por causa do álcool?</label>
+        <div class="row" data-q="5">
+          <label><input type="radio" name="q5" value="0" checked> Nunca (0)</label>
+          <label><input type="radio" name="q5" value="1"> Menos de uma vez por mês (1)</label>
+          <label><input type="radio" name="q5" value="2"> Mensalmente (2)</label>
+          <label><input type="radio" name="q5" value="3"> Semanalmente (3)</label>
+          <label><input type="radio" name="q5" value="4"> Diariamente ou quase (4)</label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label><strong>Pergunta 6.</strong> Com que frequência nos últimos 12 meses precisou de uma bebida pela manhã para se sentir melhor após ter bebido?</label>
+        <div class="row" data-q="6">
+          <label><input type="radio" name="q6" value="0" checked> Nunca (0)</label>
+          <label><input type="radio" name="q6" value="1"> Menos de uma vez por mês (1)</label>
+          <label><input type="radio" name="q6" value="2"> Mensalmente (2)</label>
+          <label><input type="radio" name="q6" value="3"> Semanalmente (3)</label>
+          <label><input type="radio" name="q6" value="4"> Diariamente ou quase (4)</label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label><strong>Pergunta 7.</strong> Com que frequência nos últimos 12 meses sentiu-se culpado ou com remorso por causa de seu consumo de álcool?</label>
+        <div class="row" data-q="7">
+          <label><input type="radio" name="q7" value="0" checked> Nunca (0)</label>
+          <label><input type="radio" name="q7" value="1"> Menos de uma vez por mês (1)</label>
+          <label><input type="radio" name="q7" value="2"> Mensalmente (2)</label>
+          <label><input type="radio" name="q7" value="3"> Semanalmente (3)</label>
+          <label><input type="radio" name="q7" value="4"> Diariamente ou quase (4)</label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label><strong>Pergunta 8.</strong> Com que frequência nos últimos 12 meses não se lembrou do que aconteceu enquanto estava bebendo?</label>
+        <div class="row" data-q="8">
+          <label><input type="radio" name="q8" value="0" checked> Nunca (0)</label>
+          <label><input type="radio" name="q8" value="1"> Menos de uma vez por mês (1)</label>
+          <label><input type="radio" name="q8" value="2"> Mensalmente (2)</label>
+          <label><input type="radio" name="q8" value="3"> Semanalmente (3)</label>
+          <label><input type="radio" name="q8" value="4"> Diariamente ou quase (4)</label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label><strong>Pergunta 9.</strong> Alguém ficou ferido por sua causa enquanto você bebia?</label>
+        <div class="row" data-q="9">
+          <label><input type="radio" name="q9" value="0" checked> Nunca (0)</label>
+          <label><input type="radio" name="q9" value="2"> Sim, mas não no último ano (2)</label>
+          <label><input type="radio" name="q9" value="4"> Sim, no último ano (4)</label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label><strong>Pergunta 10.</strong> Alguém sugeriu que você reduza seu consumo de álcool ou procure ajuda para isso?</label>
+        <div class="row" data-q="10">
+          <label><input type="radio" name="q10" value="0" checked> Nunca (0)</label>
+          <label><input type="radio" name="q10" value="2"> Sim, mas não no último ano (2)</label>
+          <label><input type="radio" name="q10" value="4"> Sim, no último ano (4)</label>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button type="button" id="calcBtn">Calcular</button>
+        <button type="button" id="resetBtn">Limpar</button>
+        <button type="button" id="downloadCsv">Baixar CSV</button>
+      </div>
+
+      <div id="output" class="result" style="display:none"></div>
+
+    </form>
+
+    <footer>Interpretação rápida: 0–7 Baixo risco; 8–15 Uso de risco; 16–19 Uso nocivo; 20+ Provável dependência.</footer>
+  </div>
+
+  <script>
+    function getScore(){
+      let total=0; const details={};
+      for(let i=1;i<=10;i++){
+        const val = document.querySelector(`input[name=q${i}]:checked`).value;
+        details['q'+i]=Number(val); total+=Number(val);
+      }
+      return {total,details};
+    }
+
+    function interpret(total){
+      if(total<=7) return 'Baixo risco (0–7)';
+      if(total<=15) return 'Uso de risco (8–15)';
+      if(total<=19) return 'Uso nocivo (16–19)';
+      return 'Provável dependência (20–40)';
+    }
+
+    document.getElementById('calcBtn').addEventListener('click',()=>{
+      const {total,details}=getScore();
+      const out=document.getElementById('output');
+      out.style.display='block';
+      out.innerHTML=`<strong>Pontuação total: ${total}</strong><br>${interpret(total)}<br><br><details><summary>Detalhes das respostas</summary><pre>${JSON.stringify(details,null,2)}</pre></details>`;
+    });
+
+    document.getElementById('resetBtn').addEventListener('click',()=>{
+      document.getElementById('auditForm').reset(); document.getElementById('output').style.display='none';
+    });
+
+    document.getElementById('downloadCsv').addEventListener('click',()=>{
+      const {total,details}=getScore();
+      const headers=['Pergunta','Pontuação'];
+      let csv = headers.join(',') + '\n';
+      for(let i=1;i<=10;i++){ csv += `Q${i},${details['q'+i]}\n`; }
+      csv += `Total,${total}\nInterpretacao,${interpret(total)}\n`;
+      const blob = new Blob([csv],{type:'text/csv;charset=utf-8;'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download='AUDIT_result.csv'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
